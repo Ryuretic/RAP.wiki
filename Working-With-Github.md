@@ -14,5 +14,9 @@
     git pull origin master  (be prepared to save and exit in VI)    
     git push origin master    
 
+
+REF:  
+https://www.howtoforge.com/tutorial/install-git-and-github-on-ubuntu-14.04/#-pushing-files-in-local-repository-to-github-repository  
+http://gitref.org/  
 Files should now be saved to the repo  
     
