@@ -17,6 +17,5 @@
 
 REF:  
 https://www.howtoforge.com/tutorial/install-git-and-github-on-ubuntu-14.04/#-pushing-files-in-local-repository-to-github-repository  
-http://gitref.org/  
-Files should now be saved to the repo  
+http://gitref.org/   
     
