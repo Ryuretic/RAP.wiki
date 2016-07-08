@@ -6,6 +6,27 @@ iperf
     *** Iperf: testing TCP bandwidth between h1 and h2     
     *** Results: ['5.99 Mbits/sec', '6.88 Mbits/sec']    
 
+  Or
+
+    mininet> xterm h1    
+    mininet> xterm h2    
+    Node: h1(1) (root):    
+
+    root@ryu-vm:~# iperf -s -u -i 1 -p 5001    
+    ...    
+    Node: h1(2) (root):    
+
+    root@ryu-vm:~# iperf -s -u -i 1 -p 5002    
+    ...    
+    Node: h2(1) (root):    
+
+    root@ryu-vm:~# iperf -c 10.0.0.1 -p 5001 -u -b 1M    
+    ...    
+    Node: h2(2) (root):    
+
+    root@ryu-vm:~# iperf -c 10.0.0.1 -p 5002 -u -b 1M    
+    ...    
+
 pingall
 
     mininet-wifi>pingall
