@@ -1,9 +1,9 @@
-**ARP**
+**ARP**    
 ethertype=2054
 
-**TCP**
+**TCP**    
 ethertype=2048
 
-**ICMP**
-ethertype=2048
-proto=1
+**ICMP**    
+ethertype=2048    
+proto=1    
