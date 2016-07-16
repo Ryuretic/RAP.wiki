@@ -38,3 +38,6 @@
     c1    
     mininet-wifi>    
 
+
+To verify link parameters try: 
+    sta1 tc qdisc    
