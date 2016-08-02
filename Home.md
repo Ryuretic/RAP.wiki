@@ -7,7 +7,42 @@ In order to duplicate this research, the following applications must be installe
 **Install**: gedit, idle, lighttpd, nmap, python_scapy, netifaces, php5-cgi
 Install: netifaces (sudo pip install netifaces)
 
-sudo apt-get install lighttpd 
+sudo apt-get install lighttpd   
+
+ 
+    $ sudo pip install netifaces 
+    ...    
+    Successfully installed netifaces    
+    Cleaning up...    
+
+    $ sudo apt-get install php5-cgi    
+    Creating config file /etc/php5/mods-available/pdo.ini with new version
+    php5_invoke: Enable module pdo for cgi SAPI
+    
+    Creating config file /etc/php5/mods-available/opcache.ini with new version
+    php5_invoke: Enable module opcache for cgi SAPI
+    Setting up php5-cgi (5.5.9+dfsg-1ubuntu4.17) ...
+    update-alternatives: using /usr/bin/php5-cgi to provide /usr/bin/php-cgi (php-cgi) in auto mode
+    update-alternatives: using /usr/lib/cgi-bin/php5 to provide /usr/lib/cgi-bin/php (php-cgi-bin) in auto mode
+    
+    Creating config file /etc/php5/cgi/php.ini with new version
+    php5_invoke pdo: already enabled for cgi SAPI
+    php5_invoke opcache: already enabled for cgi SAPI
+    Setting up php5-json (1.3.2-2build1) ...
+    php5_invoke: Enable module json for cgi SAPI
+
+
+
+    ubuntu@sdnhubvm:~[14:32] (master)$ sudo lighty-enable-mod fastcgi    
+    Enabling fastcgi: ok    
+    Run /etc/init.d/lighttpd force-reload to enable changes    
+    
+    ubuntu@sdnhubvm:~[14:46] (master)$ sudo lighty-enable-mod fastcgi-php    
+    Enabling fastcgi-php: ok    
+    Run /etc/init.d/lighttpd force-reload to enable changes    
+
+    ubuntu@sdnhubvm:~[14:48] (master)$ sudo service lighttpd force-reload    
+     * Reloading web server configuration lighttpd     
 
 (This page is still being developed)
 
