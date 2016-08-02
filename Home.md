@@ -7,6 +7,8 @@ In order to duplicate this research, the following applications must be installe
 **Install**: gedit, idle, lighttpd, nmap, python_scapy, netifaces, php5-cgi
 Install: netifaces (sudo pip install netifaces)
 
+sudo apt-get install lighttpd 
+
 (This page is still being developed)
 
 
