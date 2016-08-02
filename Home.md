@@ -44,7 +44,7 @@ sudo apt-get install lighttpd
     ubuntu@sdnhubvm:~[14:48] (master)$ sudo service lighttpd force-reload    
      * Reloading web server configuration lighttpd    
 
-Verify that the lighttpd.conf file mirrors the following: [lightpd.conf](https://github.com/Ryuretic/RAP/wiki/Lighttpd.conf-file).  
+Verify that the lighttpd.conf file mirrors the following: [/etc/lighttpd/lighttpd.conf](https://github.com/Ryuretic/RAP/wiki/Lighttpd.conf-file).  
 
 Copy the contents of the linked file to [/var/www/index.php.](https://github.com/Ryuretic/RAP/wiki/Index.php)
 
