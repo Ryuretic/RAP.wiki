@@ -46,7 +46,7 @@ sudo apt-get install lighttpd
 
 Verify that the lighttpd.conf file mirrors the following: [lightpd.conf](https://github.com/Ryuretic/RAP/wiki/Lighttpd.conf-file).  
 
-Copy the contents of the linked file to /var/www/index.php.  
+Copy the contents of the linked file to [/var/www/index.php.](https://github.com/Ryuretic/RAP/wiki/Index.php)
 
 (This page is still being developed)
 
