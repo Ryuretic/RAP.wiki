@@ -1,5 +1,8 @@
 This file has to be saved to the following file: /var/www/index.php.
 
+May need to create the file first: 
+$ touch index.php
+
     <header>
     <title> Trusted Agent </title>
     </header> 
