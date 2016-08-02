@@ -42,7 +42,9 @@ sudo apt-get install lighttpd
     Run /etc/init.d/lighttpd force-reload to enable changes    
 
     ubuntu@sdnhubvm:~[14:48] (master)$ sudo service lighttpd force-reload    
-     * Reloading web server configuration lighttpd     
+     * Reloading web server configuration lighttpd    
+
+Verify that the lighttpd.conf file mirrors the following: [lightpd.conf](https://github.com/Ryuretic/RAP/wiki/Lighttpd.conf-file).   
 
 (This page is still being developed)
 
