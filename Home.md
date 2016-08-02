@@ -53,7 +53,7 @@ Create a directory for CGI files:
     $ cd /var/www/
     $ sudo mkdir cgi-bin
     $ cd cgi-bin
-    cgi-bin $ touch ...
+    cgi-bin$ touch ...
 
 
 
