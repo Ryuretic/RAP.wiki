@@ -57,7 +57,7 @@ Create a directory for CGI files:
 In new directory:    
     $ sudo touch process_data.py    
 
-Copy the ...
+Copy the contents of [process_data.py.](https://github.com/Ryuretic/RAP/wiki/Process_data.py)
 
 
 
