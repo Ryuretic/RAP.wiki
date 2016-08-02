@@ -15,7 +15,7 @@ The /etc/lighttpd/lighttpd.conf must be configured to allow CGI and Python.
     server.username             = "www-data"    
     server.groupname            = "www-data"    
     server.port                 = 80    
-    #Add for host:    
+    #Add manually:    
     #server.bind     = "10.0.0.1"    
     
     index-file.names            = ( "index.php", "index.html", "index.lighttpd.html" )    
@@ -31,7 +31,7 @@ The /etc/lighttpd/lighttpd.conf must be configured to allow CGI and Python.
     include_shell "/usr/share/lighttpd/create-mime.assign.pl"    
     include_shell "/usr/share/lighttpd/include-conf-enabled.pl"    
     
-    ### Added after adding cgi info    
+    ### Added manually    
     $HTTP["url"] =~ "^/cgi-bin/" {    
         cgi.assign = (".py" => "/usr/bin/python")    
     }    
