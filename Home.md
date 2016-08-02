@@ -52,9 +52,12 @@ Create a directory for CGI files:
 
     $ cd /var/www/
     $ sudo mkdir cgi-bin
-    $ cd cgi-bin
-    cgi-bin$ touch ...
+    $ cd cgi-bin    
 
+In new directory:    
+    $ sudo touch process_data.py    
+
+Copy the ...
 
 
 
