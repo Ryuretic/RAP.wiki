@@ -48,6 +48,16 @@ Verify that the lighttpd.conf file mirrors the following: [/etc/lighttpd/lighttp
 
 Copy the contents of the linked file to [/var/www/index.php.](https://github.com/Ryuretic/RAP/wiki/Index.php)
 
+Create a directory for CGI files:
+
+    $ cd /var/www/
+    $ sudo mkdir cgi-bin
+    $ cd cgi-bin
+    cgi-bin $ touch ...
+
+
+
+
 (This page is still being developed)
 
 
