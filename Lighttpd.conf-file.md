@@ -16,7 +16,7 @@ The /etc/lighttpd/lighttpd.conf must be configured to allow CGI and Python.
     server.groupname            = "www-data"    
     server.port                 = 80    
     #Add manually:    
-    #server.bind     = "10.0.0.1"    
+    #server.bind     = "192.168.0.1"    
     
     index-file.names            = ( "index.php", "index.html", "index.lighttpd.html" )    
     url.access-deny             = ( "~", ".inc" )    
