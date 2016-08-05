@@ -1,6 +1,11 @@
 Code snippets for rendering local IP address
 
 ============================================
+https://github.com/diafygi/webrtc-ips/blob/a95b3613e3ee83d2d51cfb184d334767cf71e486/README.md
+
+http://net.ipcalf.com/
+
+=====================================================================================
 Your network IP is: <h1 id=list>-</h1> Make the locals proud.
 
 
