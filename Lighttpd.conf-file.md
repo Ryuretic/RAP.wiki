@@ -4,7 +4,8 @@ The /etc/lighttpd/lighttpd.conf must be configured to allow CGI and Python.
     	"mod_access",    
     	"mod_alias",    
     	"mod_compress",    
-     	"mod_redirect",    
+     	"mod_redirect",  
+        "mod_cgi",
     #       "mod_rewrite",    
     )    
     
