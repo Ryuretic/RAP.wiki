@@ -1,0 +1,125 @@
+Some files used in this project reside outside the GitHub repository. These are provided below: 
+
+1. /home/ubuntu/initiate.py
+This file is used to automate the process of opening various files when beginning new work. 
+    
+    import os
+    
+    #sudo apt-get install gnome-terminal idle xdotool(if not installed)
+    os.system('sudo idle /home/ubuntu/mininet-wifi/Ryuretic/RapTestBedTopo.py &')
+    os.system('sudo idle /home/ubuntu/ryu/ryu/app/Ryuretic/Ryuretic.py &')
+    os.system('sudo idle /home/ubuntu/ryu/ryu/app/Ryuretic/Ryuretic_Intf.py &')
+    os.system('sudo idle /home/ubuntu/ryu/ryu/app/Ryuretic/ClientTable_Handler.py &')
+    os.system('sudo idle /var/www/cgi-bin/process_data.py &')
+    os.system('sudo brackets /ver/www/index.php &')
+    os.system('xdotool key ctrl+shift+n')
+    #os.system('gnome-terminal & disown') 
+
+2. /etc/lighttpd/lighttpd.conf
+This file is needed to run the lighttpd web server. It has been modified to support Host 1 in the mininet-WiFi topology to run the server and for it to display the index.php file and utilize cgi python files. 
+
+    server.modules = (
+            "mod_access",
+            "mod_alias",
+            "mod_compress",
+            "mod_redirect",
+            "mod_cgi",
+    #       "mod_rewrite",
+    )
+    
+    server.document-root        = "/var/www"
+    server.upload-dirs          = ( "/var/cache/lighttpd/uploads" )
+    server.errorlog             = "/var/log/lighttpd/error.log"
+    server.pid-file             = "/var/run/lighttpd.pid"
+    server.username             = "www-data"
+    server.groupname            = "www-data"
+    server.port                 = 80
+    #Add for host:
+    server.bind     = "192.168.0.1"
+    
+    index-file.names            = ( "index.php", "index.html", "index.lighttpd.html" )
+    url.access-deny             = ( "~", ".inc" )
+    static-file.exclude-extensions = ( ".php", ".pl", ".fcgi" )
+    
+    compress.cache-dir          = "/var/cache/lighttpd/compress/"
+    compress.filetype           = ( "application/javascript", "text/css", "text/html", "text/plain" )
+    
+    # default listening port for IPv6 falls back to the IPv4 port
+    ## Use ipv6 if available
+    #include_shell "/usr/share/lighttpd/use-ipv6.pl " + server.port
+    include_shell "/usr/share/lighttpd/create-mime.assign.pl"
+    include_shell "/usr/share/lighttpd/include-conf-enabled.pl"
+    
+    ### Added after adding cgi info
+    $HTTP["url"] =~ "^/cgi-bin/" {
+        cgi.assign = (".py" => "/usr/bin/python")
+    }    
+
+
+3. /var/www/index.php
+This is the file Host 1 renders for all HTML requests. It contains the JavaScript and PHP code required to extract the user's MAC, Local IP, and Remote IP. 
+
+    <header>
+    <title> Trusted Agent </title>
+    </header> 
+    <body>
+    <!--
+    type="hidden" target="_myFrame" name="myForm" 
+    -->
+            
+     <form method="POST" id="myForm" action="cgi-bin/process_data.py" >
+        <p>
+            <input name="localIP" id="hostIP" value="test" /><br>
+            <input name="remoteIP" id="REMOTE_ADDR" value="test" /><br>
+            <input name="remoteMac" id="REMOTE_MAC" value="test" /><br>
+            <input type="submit" value="Submit">
+        </p>
+    </form>
+    <!--    
+    <p> Remote Address: <text id="REMOTE_ADDR"> </text></p>
+    -->
+    <script>
+    //javascript using WebRTC to detect local IP    
+    var findIP = new Promise(r=>{var w=window,a=new (w.RTCPeerConnection||w.mozRTCPeerConnection||w.webkitRTCPeerConnection)({iceServers:[]}),b=()=>{};a.createDataChannel("");a.createOffer(c=>a.setLocalDescription(c,b,b),b);a.onicecandidate=c=>{try{c.candidate.candidate.match(/([0-9]{1,3}(\.[0-9]{1,3}){3}|[a-f0-9]{1,4}(:[a-f0-9]{1,4}){7})/g).forEach(r)}catch(e){}}})
+    
+    findIP.then(ip => document.getElementById('hostIP').value = '('+ip+')').catch(e => console.error(e))
+    
+    </script>   
+    
+    <?php 
+        $mac_string = shell_exec("arp -a");
+        $mac_array = explode(" ",$mac_string);
+        $mac = $mac_array[3];
+        echo "<br>";
+        for ($x=0; $x <= 10; $x++){
+            echo "<br>";
+            echo $x,", ", $mac_array[$x]; }
+    //echo "<br>";
+    //echo $mac_array[3];
+    ?>
+        
+    <script type="text/javascript">
+        //var ip = "<?php echo $_SERVER['SERVER_ADDR']; ?>";
+        //var ip = location.host;
+        //var ip = HTTP_X_FORWARDED_FOR;
+        var ip = "<?php echo $mac_array[1]; ?>";
+        var mac = "<?php echo $mac_array[3]; ?>";
+        //var ip = https://l2.io/ip
+        document.getElementById('REMOTE_ADDR').value = ip; 
+        document.getElementById('REMOTE_MAC').value = mac;
+    </script>
+    
+    <script>
+    var auto_refresh = setInterval(function() { submitform(); }, 1000);
+    function submitform()
+    {
+      //alert('test');
+      document.getElementById("myForm").submit();
+    }
+    </script>
+    
+    </body>
+
+
+
+
