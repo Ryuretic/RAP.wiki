@@ -12,6 +12,8 @@
    
 
 ## Log: 
+23 Aug 16: Currently working to implement methods in Ryuretic_Intf to flag h1 (test) and initiate redirect of its traffic to the trusted agent. 
+
 22 Aug 16: Communication between controller and TA established. Communication test performed with ICMP_Send.py, ICMP_Listen.py and Ryuretic_Intf.py. Within Ryuretic_Intf the following methods must be added and called. First is respond_to_arp(self,pkt). This method provides an ARP response to the trusted agent when is runs ICMP_Send.py. Next is respond_to_ping(self.pkt). This method responds to the initialization request from ICMP_Send.py by appending 'a'(for acknowledged to the action and keyID values contained in the string received from the trusted agent. The method then crafts a packet and sends it to the trusted agent. Then, ICMP_Listen.py catches the arriving packet and displays its contents. 
 
 20 Aug 16: Working with ../mininet-wifi/Ryuretic/ICMP_Listener.py and ../Ryuretic_intf.py to establish test notification. Controller IP is set to 192.168.0.40; controller MAC is ca:ca:ca:ad:ad:ad. Methods added to Ryuretic_Intf include notify_TA(self, pkt,status), update_TA(self,pkt, keyID, status), and respond_to_ping(self,pkt). I am currently using ICMP packets to communicate between the trusted agent and the controller. Together these methods craft a packet intended for the Trusted Agent. Still not sure if I want to implement separate tables: one for maintaining policies, and one for maintaining tests. TBD. Also, had to begin work with ../mininet-wifi/Ryuretic/ICMP_Send.py to ensure the controller receives an ICMP packet to annotate the Trusted Agent's packet information (ip, mac,port,proto, etc). 
