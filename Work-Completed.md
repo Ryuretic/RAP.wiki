@@ -8,10 +8,12 @@
 7. Need to add Icmp_Redirect(self,pkt) methods to Ryuretic_Intf.py
 
 
-
-   
-
 ## Log: 
+
+26 Aug 16: Modified the Ryuretic_Intf.py file to flag the NAT1 IP. One issue is that the station is able to successfully ARP for a desired web site prior to being flagged for it's TCP traffic. Curl works as expected, but attempting firefox www.google.com creates a DNS issue (repeated sends). DNS is handled through UDP, so added an additional ARP after DNS to drive the browser to our trusted agent. Just added code to force controller to flag the RAP and force all TCP traffic to the trusted agent. Somehow created an error for TCP display. 
+
+24 Aug 16: Installed notepadqq for linux. Just followed [instructions](http://notepadqq.altervista.org/wp/download/). 
+ 
 23 Aug 16: Currently working to implement methods in Ryuretic_Intf to flag h1 (test) and initiate redirect of its traffic to the trusted agent. 
 
 22 Aug 16: Communication between controller and TA established. Communication test performed with ICMP_Send.py, ICMP_Listen.py and Ryuretic_Intf.py. Within Ryuretic_Intf the following methods must be added and called. First is respond_to_arp(self,pkt). This method provides an ARP response to the trusted agent when is runs ICMP_Send.py. Next is respond_to_ping(self.pkt). This method responds to the initialization request from ICMP_Send.py by appending 'a'(for acknowledged to the action and keyID values contained in the string received from the trusted agent. The method then crafts a packet and sends it to the trusted agent. Then, ICMP_Listen.py catches the arriving packet and displays its contents. 
