@@ -10,7 +10,22 @@
 
 ## Log: 
 
-30 Aug 16: Unable to resolve the bugs created in Ryuretic_Intf_v1.py. Decided to remove a lot of content and start over with Ryuretic_Intf_v2.py. This version is currently redirecting TCP flows to the Trusted Agent, but a minute or so has to occur between accesses for the process to duplicate with another web rendering. Otherwise, the page fails to resolve. 
+30 Aug 16: Unable to resolve the bugs created in Ryuretic_Intf_v1.py. Decided to remove a lot of content and start over with Ryuretic_Intf_v2.py. This version is currently redirecting TCP flows to the Trusted Agent, but a minute or so has to occur between accesses for the process to duplicate with another web rendering. Otherwise, the page fails to resolve. Current process for running experiment:
+
+* Open two terminals
+* In terminal one:
+    * cd ryu
+    * PYTHONPATH=. ./bin/ryu-manager ryu/app/Ryuretic/Ryuretic_Intf_v2.py
+* In Terminal two: 
+    * cd mininet-wifi/Ryuretic
+    * sudo python RapTestBedTopo.py 
+    * xterm h1 h1 h1 sta4 
+* In xterm h1 one: sudo python webserver.py (activates the trusted agent web server)
+* In xterm h1 two: sudo python ICMP_Listen.py (Prepares simple ICMP Listening server)
+* In xterm h1 trhee: sudo python ICMP_Send.py (choose option 1, sends TA network details to Controller)
+* In xterm sta4: firefox www.google.com (page should be rendered by Trusted Agent instead of Google)
+
+The webserver.py script appears to be enabling port forwarding and acting as a man-in-the-middle. Need to disable this feature. 
 
 29 Aug 16: Continued work on Ryuretic_Intf.py. Currently, the algorithm for transferring a flagged host to the Trusted Agent works on its first try, but ceases to function afterwards. Need to tweak the code. 
 
