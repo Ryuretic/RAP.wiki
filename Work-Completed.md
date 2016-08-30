@@ -10,6 +10,8 @@
 
 ## Log: 
 
+30 Aug 16: Unable to resolve the bugs created in Ryuretic_Intf_v1.py. Decided to remove a lot of content and start over with Ryuretic_Intf_v2.py. This version is currently redirecting TCP flows to the Trusted Agent, but a minute or so has to occur between accesses for the process to duplicate with another web rendering. Otherwise, the page fails to resolve. 
+
 29 Aug 16: Continued work on Ryuretic_Intf.py. Currently, the algorithm for transferring a flagged host to the Trusted Agent works on its first try, but ceases to function afterwards. Need to tweak the code. 
 
 26 Aug 16: Modified the Ryuretic_Intf.py file to flag the NAT1 IP. One issue is that the station is able to successfully ARP for a desired web site prior to being flagged for it's TCP traffic. Curl works as expected, but attempting firefox www.google.com creates a DNS issue (repeated sends). DNS is handled through UDP, so added an additional ARP after DNS to drive the browser to our trusted agent. Just added code to force controller to flag the RAP and force all TCP traffic to the trusted agent. Somehow created an error for TCP display. 
