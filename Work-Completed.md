@@ -10,6 +10,8 @@
 
 ## Log: 
 
+31 Aug 16: Installed geany scite and kate editors. Still struggling with DNS request and port 443 traffic. My web server isn't responding to those. Now running a script FakeDNS.py to respond to DNS queries, but still not successful with rendering web page to Firefox. 
+
 30 Aug 16: Unable to resolve the bugs created in Ryuretic_Intf_v1.py. Decided to remove a lot of content and start over with Ryuretic_Intf_v2.py. This version is currently redirecting TCP flows to the Trusted Agent, but a minute or so has to occur between accesses for the process to duplicate with another web rendering. Otherwise, the page fails to resolve. Current process for running experiment:
 
 * Open two terminals
