@@ -10,7 +10,11 @@
 
 ## Log: 
 
-1 Sep 16: Attempting to set up a DNS server to handle the DNS queries provided by my web browser. Hoping to provide a recursive query to the redirected host. Considering [bind9](https://www.digitalocean.com/community/tutorials/how-to-configure-bind-as-a-caching-or-forwarding-dns-server-on-ubuntu-14-04). DNS server was successfully installed. Now, I plan to undo the ARP poisoning code and simply redirect traffic from my test-host to the trusted agent. One of the problems is that the NAT does not accept responses from my DNS when it requests on IP and a different IP responds. Looking to spoof that field for the DNS Reply. 
+1 Sep 16: Attempting to set up a DNS server to handle the DNS queries provided by my web browser. Hoping to provide a recursive query to the redirected host. Considering [bind9](https://www.digitalocean.com/community/tutorials/how-to-configure-bind-as-a-caching-or-forwarding-dns-server-on-ubuntu-14-04). DNS server was successfully installed. Now, I plan to undo the ARP poisoning code and simply redirect traffic from my test-host to the trusted agent. One of the problems is that the NAT does not accept responses from my DNS when it requests on IP and a different IP responds. Looking to spoof that field for the DNS Reply. Commands to start, monitor, and stop the DNS server: 
+
+* sudo service bind9 stop
+* sudo tail -f /var/log/syslog
+* sudo service bind9 restart
 
 31 Aug 16: Installed geany scite and kate editors. Still struggling with DNS request and port 443 traffic. My web server isn't responding to those. Tried running a script suggested on [FakeDNS](https://zeltser.com/fake-dns-tools-for-malware-analysis/), [FakeDNS.py](http://code.activestate.com/recipes/491264-mini-fake-dns-server/) to respond to DNS queries, but still not successful with rendering web page to Firefox. I continually see an ICMP port not available error on wireshark. 
 
