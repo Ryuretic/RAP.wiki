@@ -10,7 +10,7 @@
 
 ## Log:
 
-2 Sep 16: Added configuration for DSN server file. See [Bind9 DNS Configurations](https://github.com/Ryuretic/RAP/wiki/Bind9-DNS-Config).  
+2 Sep 16: Added configuration for DSN server file. See [Bind9 DNS Configurations](https://github.com/Ryuretic/RAP/wiki/Bind9-DNS-Config). Modified the Ryuretic.py file to include a new feature. The feature is 'mod' for modification. Now Ryuretic supports the following features [fwd, mod, drop, redir, mir, craft]. I had been attempting to use craft to modify my packets. However, this task was daunting when all that was needed was to change a src ip address. This feature is allowing me to properly spoof packets from my TA, so that the TCP Syn-ack comes from the IP and Port that the NAT (RAP) is expecting it from.  Now traffic is properly handled for HTTP and IP traffic, but HTTPs is still unsuccessful. I may have to add HTTPS to my code. 
 
 1 Sep 16: Attempting to set up a DNS server to handle the DNS queries provided by my web browser. Hoping to provide a recursive query to the redirected host. Considering [bind9](https://www.digitalocean.com/community/tutorials/how-to-configure-bind-as-a-caching-or-forwarding-dns-server-on-ubuntu-14-04). DNS server was successfully installed. Now, I plan to undo the ARP poisoning code and simply redirect traffic from my test-host to the trusted agent. One of the problems is that the NAT does not accept responses from my DNS when it requests on IP and a different IP responds. Looking to spoof that field for the DNS Reply. Commands to start, monitor, and stop the DNS server: 
 
