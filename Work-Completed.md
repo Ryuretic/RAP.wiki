@@ -22,10 +22,10 @@
                 actions.append(parser.OFPActionSetField(ipv4_dst=fields['srcport']))
         if fields['dstport'] != None:
                 actions.append(parser.OFPActionSetField(ipv4_dst=fields['dstport']))
-        out_port = self.switch.handle_pkt(pkt)
         if ops['newport'] != None:
                 actions.append(parser.OFPActionOutput(ops['newport']))
         else:
+                out_port = self.switch.handle_pkt(pkt)
                 actions.append(parser.OFPActionOutput(out_port))
  
 
