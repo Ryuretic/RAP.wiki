@@ -10,6 +10,9 @@
 
 ## Log:
 
+5 Sep 16: Ryuretic_Intf_v4.py is successfully forwarding designated hosts to the trusted agent and the Trusted Agent is correctly handling DNS and TCP requests. Port 443 traffic still needs work. This exposed another bug. The PHP script in index.php captures the clients IP address, but it also captures every other IP address seen by the browser. This forced me to modify the index.php script to first target the correct IP address assigned to the client and then find the MAC address associated with that IP. The new [index.php](https://github.com/Ryuretic/RAP/wiki/Index.php/_edit) file is now uploaded. 
+Also, modified the [Process_data.py](https://github.com/Ryuretic/RAP/wiki/Process_data.py) file to handle new input from index.php. 
+
 3 Sep 16: Added an additional update to Ryuretic.py to make the 'mod' more versatile. It can now modify srcmac, dstmac, srcip, dstip, srcport, and dstport. Additionally, the mod feature also allows the user to redirect the flow to another outport. I needed this to handle packets from flagged hosts. 
 
     elif ops['op'] == 'mod':
