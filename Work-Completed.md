@@ -46,6 +46,8 @@
 * sudo tail -f /var/log/syslog
 * sudo service bind9 restart
 
+The restart and stop commands were added to the webServer.py file to start and stop the DNS server along with the web server. 
+
 31 Aug 16: Installed geany scite and kate editors. Still struggling with DNS request and port 443 traffic. My web server isn't responding to those. Tried running a script suggested on [FakeDNS](https://zeltser.com/fake-dns-tools-for-malware-analysis/), [FakeDNS.py](http://code.activestate.com/recipes/491264-mini-fake-dns-server/) to respond to DNS queries, but still not successful with rendering web page to Firefox. I continually see an ICMP port not available error on wireshark. 
 
 30 Aug 16: Unable to resolve the bugs created in Ryuretic_Intf_v1.py. Decided to remove a lot of content and start over with Ryuretic_Intf_v2.py. This version is currently redirecting TCP flows to the Trusted Agent, but a minute or so has to occur between accesses for the process to duplicate with another web rendering. Otherwise, the page fails to resolve. Current process for running experiment:
