@@ -9,6 +9,31 @@
 
 
 ## Log:
+7 Sep 16: Added SSL capability to the lighttpd web server. Using instructions from https://redmine.lighttpd.net/projects/1/wiki/HowToSimpleSSL. This appears to have fixed my port 443 error; however, firefox still recognizes that the certificate being used is self-signed. However, if the user simply types in www.google.com, they will be redirected to the trusted agent. 
+
+First create the openssl cert lighttpd.pem
+
+    $ cd /etc/lighttpd/
+    $ sudo mkdir certs
+    $ sudo openssl req -new -x509 -keyout lighttpd.pem -out lighttpd.pem -days 365 -nodes
+
+    $ Country Name (2 letter code) [AU]:us
+    $ State or Province Name (full name) [Some-State]:GA
+    $ Locality Name (eg, city) []:Marietta
+    $ Organization Name (eg, company) [Internet Widgits Pty Ltd]:Ryuretic
+    $ Organizational Unit Name (eg, section) []:'.'
+    $ Common Name (e.g. server FQDN or YOUR name) []:TrustedAgent
+    $ Email Address []:ryuretic1@gmail.com
+
+    $ sudo chmod 400 lighttpd.pem
+
+Then edit /etc/lighttpd/lighttpd.conf and add:
+
+    $SERVER["socket"] == ":443" {
+      ssl.engine = "enable" 
+      ssl.pemfile = "/etc/lighttpd/certs/lighttpd.pem" 
+    }
+
 
 5 Sep 16: Ryuretic_Intf_v4.py is successfully forwarding designated hosts to the trusted agent and the Trusted Agent is correctly handling DNS and TCP requests. Port 443 traffic still needs work. This exposed another bug. The PHP script in index.php captures the clients IP address, but it also captures every other IP address seen by the browser. This forced me to modify the index.php script to first target the correct IP address assigned to the client and then find the MAC address associated with that IP. The new [index.php](https://github.com/Ryuretic/RAP/wiki/Index.php/_edit) file is now uploaded. 
 Also, modified the [Process_data.py](https://github.com/Ryuretic/RAP/wiki/Process_data.py) file to handle new input from index.php. 
