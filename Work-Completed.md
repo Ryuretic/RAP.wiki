@@ -10,6 +10,8 @@
 
 ## Log:
 
+12 Sep 16: Now adding web interface to python code for the policy transition framework. Created process.py. Once a host moves from 'test' to 'deny', the new feature allow the user to enter a passkey to regain their privileges. 
+
 9 Sep 16: Big push and editing of Ryuretic.py, Ryuretic_Intf.py, data_process.py, ClientTable_Handler.py, ICMP_Revocation.py, ICMP_Listen.py, ICMP_Send.py. Currently, the host flagged for test is redirected to the TA. A DNS server provides DNS requests to also stir the host to the trusted agent. The changes update_TA method in Ryuretic_Intf_v5.py and changes to the ICMP_* files use additional information to indicate whether a host's status must be loaded, edited, or deleted. Using RapTable to hold test results for hosts. ClientTable is used to hold the status of each host. Committed current files to GitHub at 22:20.  
 
 7 Sep 16: Added SSL capability to the lighttpd web server. Using instructions from https://redmine.lighttpd.net/projects/1/wiki/HowToSimpleSSL. This appears to have fixed my port 443 error; however, firefox still recognizes that the certificate being used is self-signed. However, if the user simply types in www.google.com, they will be redirected to the trusted agent. 
