@@ -2,12 +2,12 @@ Place this file in the following location: /var/www/cgi-bin/
 Modify the files permissions: $ sudo chmod 705 passkey.py
 
 	#####################################################################
-	# Ryuretic: A Modular Framework for RYU 			    #
-	# !/var/www/cgi-bin/passkey.py					    #
-	# Author:							    #
-	#   Jacob Cox (jcox70@gatech.edu)				    #	  
-	# process_data.py						    #
-	# date 12 May 2016						    #
+	# Ryuretic: A Modular Framework for RYU                             #
+	# !/var/www/cgi-bin/passkey.py                                      #
+	# Author:                                                           #
+	#   Jacob Cox (jcox70@gatech.edu)                                   #	  
+	# process_data.py                                                   #
+	# date 12 May 2016                                                  #
 	#####################################################################
 	# Copyright (C) 2016 Jacob Cox - All Rights Reserved		    #
 	# You may use, distribute and modify this code under the	    #
