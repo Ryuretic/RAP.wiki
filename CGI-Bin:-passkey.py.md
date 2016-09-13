@@ -1,4 +1,4 @@
-Place this file in the following location: /var/www/cgi-bin/
+Place this file in the following location: /var/www/cgi-bin/    
 Modify the files permissions: $ sudo chmod 705 passkey.py
 
 	#####################################################################
