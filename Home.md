@@ -46,6 +46,31 @@ sudo apt-get install lighttpd
 
 Verify that the lighttpd.conf file mirrors the following: [/etc/lighttpd/lighttpd.conf](https://github.com/Ryuretic/RAP/wiki/Lighttpd.conf-file).  
 
+Then configure it for SSL: 
+
+First create the openssl cert lighttpd.pem
+
+    $ cd /etc/lighttpd/
+    $ sudo mkdir certs
+    $ sudo openssl req -new -x509 -keyout lighttpd.pem -out lighttpd.pem -days 365 -nodes
+
+    $ Country Name (2 letter code) [AU]:us
+    $ State or Province Name (full name) [Some-State]:GA
+    $ Locality Name (eg, city) []:Marietta
+    $ Organization Name (eg, company) [Internet Widgits Pty Ltd]:Ryuretic
+    $ Organizational Unit Name (eg, section) []:'.'
+    $ Common Name (e.g. server FQDN or YOUR name) []:TrustedAgent
+    $ Email Address []:ryuretic1@gmail.com
+
+    $ sudo chmod 400 lighttpd.pem
+
+Then edit /etc/lighttpd/lighttpd.conf and add:
+
+    $SERVER["socket"] == ":443" {
+      ssl.engine = "enable" 
+      ssl.pemfile = "/etc/lighttpd/certs/lighttpd.pem" 
+    }
+
 Copy the contents of the linked file to [/var/www/index.php.](https://github.com/Ryuretic/RAP/wiki/Index.php)
 
 Create a directory for CGI files:
