@@ -20,26 +20,16 @@ Once installed, follow these instructions to run the Rogue Access Point Experime
         $xterm h1 h1 h1 h1 sta4    
 
     In the new terminals, run the following programs:    
-        First h1:  $ sudo webserver2.py    (starts the lighttpd web server and the Bind9 DNS server)    
-        Second h1: $ sudo ICMP_Listener.py (Listens for communications from the RYU controller)    
-        Third h1:  $ sudo ICMP_Send.py (Choose option 1 to pass Trusted Agent information to Controller)    
-        Fourth h1: $ sudo ICMP_Revocation.py (Sends Revocations and test results to the controller)    
+        First h1:  $ sudo webserver2.py     
+                  (starts the lighttpd web server and the Bind9 DNS server)       
+        Second h1: $ sudo ICMP_Listener.py     
+                  (Listens for communications from the RYU controller)    
+        Third h1:  $ sudo ICMP_Send.py     
+                  (Choose option 1 to pass Trusted Agent information to Controller)    
+        Fourth h1: $ sudo ICMP_Revocation.py 
+                  (Sends Revocations and test results to the controller)    
         
         For  sta4: $ firefox choose a web site
-
-
-
-
-
-
-
-
-
-
-
-
-
-    $cd mininet-wifi/Ryuretic
 
 
 
