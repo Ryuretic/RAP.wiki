@@ -1,13 +1,14 @@
 ## Log:
 
 October 2016: Completed project. 
-1. Modify /home/ubuntu/mininet-wif/Ryuretic/Ryuretic_Intf.py to send a test message to the trusted agent using format: (keyID, MAC, port, checkme, flag).  
-2. Modify trusted agent listener /home/ubuntu/mininet-wif/Ryuretic/ICMP_Listener.py to receive test notifications and populate a test table (RapTestTable.txt).
-3. Modify /home/ubuntu/mininet-wif/Ryuretic/ClientTable_Handler.py to query RapTestTable.txt to extract keyID for hosts being tested. 
-4. Modify /home/ubuntu/mininet-wif/Ryuretic/ICMP_Revocation.py to notify controller whether host has matching local and remote IPs. If not, then host failed and port is blocked by controller
-5. Modify /var/www/gci-bin/process_data.py and /home/ubuntu/mininet-wif/Ryuretic/ClientTable_Handler.py to query /var/www/cgi_bin/RapTestTable.py to obtain keyID for received packets. 
-6. Need to address the reset of keyID for the controller. This could be a problem if the controller resets as keyIDs could be reused. 
-7. Need to add Icmp_Redirect(self,pkt) methods to Ryuretic_Intf.py
+
+1. Modify /home/ubuntu/mininet-wif/Ryuretic/Ryuretic_Intf.py to send a test message to the trusted agent using format: (keyID, MAC, port, checkme, flag).            
+2. Modify trusted agent listener /home/ubuntu/mininet-wif/Ryuretic/ICMP_Listener.py to receive test notifications and populate a test table (RapTestTable.txt).      
+3. Modify /home/ubuntu/mininet-wif/Ryuretic/ClientTable_Handler.py to query RapTestTable.txt to extract keyID for hosts being tested.     
+4. Modify /home/ubuntu/mininet-wif/Ryuretic/ICMP_Revocation.py to notify controller whether host has matching local and remote IPs. If not, then host failed and port is blocked by controller.       
+5. Modify /var/www/gci-bin/process_data.py and /home/ubuntu/mininet-wif/Ryuretic/ClientTable_Handler.py to query /var/www/cgi_bin/RapTestTable.py to obtain keyID for received packets.       
+6. Need to address the reset of keyID for the controller. This could be a problem if the controller resets as keyIDs could be reused.       
+7. Need to add Icmp_Redirect(self,pkt) methods to Ryuretic_Intf.py      
 
 
 12 Sep 16: Now adding web interface to python code for the policy transition framework. Created process.py. Once a host moves from 'test' to 'deny', the new feature allow the user to enter a passkey to regain their privileges. Removed other bugs. The process consistently moves from flagged packet, to TA test, to deny and different page rendered. The process.py file had an error in the header that wasn't showing up. Just fixed that. 
