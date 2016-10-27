@@ -205,16 +205,15 @@ This is the file Host 1 renders for all HTML requests. It contains the JavaScrip
 
 ===============================================
  
-CGI-Bin Files stored in /var/www/cgi-bin
+CGI-Bin Files stored in /var/www/cgi-bin      
 
-  
 passkey.py -> https://github.com/Ryuretic/RAP/wiki/CGI-Bin:-passkey.py    
-        
+
 process_data.py -> https://github.com/Ryuretic/RAP/wiki/CGI-Bin:-process_data.py    
 
 Also need 
 
 ClientTable.txt     
-  
-RapTable.txt
+
+RapTable.txt    
 
