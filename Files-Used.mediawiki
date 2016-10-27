@@ -59,14 +59,16 @@ This file is needed to run the lighttpd web server. It has been modified to supp
 3. /var/www/index.php
 This is the file Host 1 renders for all HTML requests. It contains the JavaScript and PHP code required to extract the user's MAC, Local IP, and Remote IP. 
 
-     <header>
-     <title> Trusted Agent </title>    
-     </header>     
-     <body>    
-     <!--    
-     type="hidden" target="_myFrame" name="myForm"     
-     -->    
-
+    
+    
+    <header>
+    <title> Trusted Agent </title>
+    </header> 
+    <body>
+    <!--
+    type="hidden" target="_myFrame" name="myForm" 
+    -->
+    
      <form method="POST" id="myForm" action="cgi-bin/process_data.py" >
         <p>
             <input name="localIP" id="hostIP" value="test" /><br>
@@ -136,7 +138,6 @@ This is the file Host 1 renders for all HTML requests. It contains the JavaScrip
       document.getElementById("myForm").submit();
     }
     </script>
-    
     </body>
 
 =====================Old Version Below=====================================
