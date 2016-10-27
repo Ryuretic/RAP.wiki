@@ -204,5 +204,7 @@ This is the file Host 1 renders for all HTML requests. It contains the JavaScrip
     </body>
 
 ===============================================
+ CGI-Bin Files
 
+(passkey.py)[https://github.com/Ryuretic/RAP/wiki/CGI-Bin:-passkey.py]
 
